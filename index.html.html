@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Rental System Dashboard</title>
+<style>
+:root{--navy:#101a35;--blue:#3867f5;--bg:#f4f6fb;--ink:#17213b;--muted:#77819a;--line:#e8ebf3;--white:#fff;--green:#16a36a;--orange:#ed9b32;--red:#e35d6a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:26px 17px;display:flex;flex-direction:column}
+.brand{font-size:20px;font-weight:800;letter-spacing:.3px;padding:5px 12px 32px}.brand span{color:#7fa0ff}.nav-label{font-size:10px;color:#8f9ab8;letter-spacing:1.5px;padding:0 13px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#c3cbe0;text-align:left;padding:13px 14px;border-radius:10px;margin:3px 0;font-size:14px;cursor:pointer}
+.nav button.active,.nav button:hover{background:#26365f;color:#fff}.nav button b{display:inline-block;width:27px;font-size:16px}
+.side-foot{margin-top:auto;color:#8f9ab8;font-size:11px;padding:18px 12px 4px;line-height:1.6}
+.main{flex:1;min-width:0;padding:28px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}.profile{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 15px;font-size:12px;font-weight:700}
+.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px rgba(28,42,82,.035)}
+.stat .label{font-size:12px;color:var(--muted)}.stat .num{font-size:27px;font-weight:800;margin:11px 0 5px}.stat .hint{font-size:11px;color:var(--green)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.panel h2{font-size:16px;margin:0}
+.btn{border:0;background:var(--blue);color:#fff;padding:10px 14px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}.btn.secondary{background:#edf1ff;color:var(--blue)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}th{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}td{color:#34405c}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e7f7ef;color:var(--green)}.status.busy{background:#fff3e3;color:#bd791b}.status.pending{background:#fff0f1;color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.quick button{background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:17px;text-align:left;cursor:pointer;color:var(--ink);font-weight:700}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:white}
+.empty{color:var(--muted);font-size:13px;padding:20px 0}
+@media(max-width:850px){.sidebar{width:190px}.main{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:15px}.brand{padding:3px 8px 13px}.nav{display:flex;overflow-x:auto}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;width:auto;padding:10px}.main{padding:18px}.top{align-items:flex-start}.stats{gap:9px}.stat{padding:14px}.stat .num{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">DRIVE<span>FLOW</span></div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><b>⌂</b> Overview</button>
+    <button data-page="vehicles"><b>▣</b> Vehicles</button>
+    <button data-page="customers"><b>♙</b> Customers</button>
+    <button data-page="bookings"><b>▤</b> Bookings</button>
+    <button data-page="returns"><b>↩</b> Returns</button>
+  </nav>
+  <div class="side-foot">CAR RENTAL MANAGEMENT<br>Browser dashboard demo</div>
+</aside>
+<main class="main">
+  <div class="top"><div><h1 id="pageTitle">Overview</h1><div class="sub">Manage your car rental operations in one place.</div></div><div class="profile">ADMINISTRATOR</div></div>
+
+  <section class="page active" id="overview">
+    <div class="stats">
+      <div class="stat"><div class="label">TOTAL VEHICLES</div><div class="num" id="vehicleCount">5</div><div class="hint">Fleet records</div></div>
+      <div class="stat"><div class="label">CUSTOMERS</div><div class="num" id="customerCount">4</div><div class="hint">Registered customers</div></div>
+      <div class="stat"><div class="label">ACTIVE BOOKINGS</div><div class="num" id="bookingCount">2</div><div class="hint">Current reservations</div></div>
+      <div class="stat"><div class="label">RETURNS</div><div class="num" id="returnCount">1</div><div class="hint">Completed returns</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="panel-head"><h2>Recent Bookings</h2><button class="btn secondary" onclick="showPage('bookings')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Customer</th><th>Vehicle</th><th>Status</th></tr></thead><tbody id="recentBookings"></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><h2>Quick Actions</h2></div><div class="quick"><button onclick="showPage('vehicles')">▣ Vehicles<small>View fleet</small></button><button onclick="showPage('customers')">♙ Customers<small>Customer records</small></button><button onclick="showPage('bookings')">▤ Bookings<small>Reservations</small></button><button onclick="showPage('returns')">↩ Returns<small>Return records</small></button></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="vehicles"><div class="panel"><div class="panel-head"><h2>Vehicle Management</h2><button class="btn" onclick="addVehicle()">+ Add Vehicle</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Vehicle</th><th>Type</th><th>Registration</th><th>Status</th></tr></thead><tbody id="vehicleRows"></tbody></table></div></div></section>
+  <section class="page" id="customers"><div class="panel"><div class="panel-head"><h2>Customer Management</h2><button class="btn" onclick="addCustomer()">+ Add Customer</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+  <section class="page" id="bookings"><div class="panel"><div class="panel-head"><h2>Booking Management</h2><button class="btn" onclick="addBooking()">+ New Booking</button></div><div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Customer</th><th>Vehicle</th><th>Start Date</th><th>Status</th></tr></thead><tbody id="bookingRows"></tbody></table></div></div></section>
+  <section class="page" id="returns"><div class="panel"><div class="panel-head"><h2>Vehicle Returns</h2><button class="btn" onclick="addReturn()">+ Record Return</button></div><div class="table-wrap"><table><thead><tr><th>Return ID</th><th>Booking ID</th><th>Vehicle</th><th>Return Date</th><th>Status</th></tr></thead><tbody id="returnRows"></tbody></table></div></section>
+</main>
+</div>
+<script>
+const vehicles=[
+{id:"V001",name:"Hyundai i20",type:"Hatchback",reg:"TN 01 AB 1234",status:"Available"},
+{id:"V002",name:"Maruti Swift",type:"Hatchback",reg:"TN 02 CD 2345",status:"Booked"},
+{id:"V003",name:"Honda City",type:"Sedan",reg:"TN 03 EF 3456",status:"Available"},
+{id:"V004",name:"Toyota Innova",type:"SUV",reg:"TN 04 GH 4567",status:"Booked"},
+{id:"V005",name:"Tata Nexon",type:"SUV",reg:"TN 05 IJ 5678",status:"Available"}];
+const customers=[
+{id:"C001",name:"Arun Kumar",phone:"9876543210",email:"arun@example.com"},
+{id:"C002",name:"Priya S",phone:"9876501234",email:"priya@example.com"},
+{id:"C003",name:"Rahul M",phone:"9876512340",email:"rahul@example.com"},
+{id:"C004",name:"Divya R",phone:"9876523401",email:"divya@example.com"}];
+const bookings=[
+{id:"B001",customer:"Arun Kumar",vehicle:"Hyundai i20",date:"2026-12-04",status:"Active"},
+{id:"B002",customer:"Priya S",vehicle:"Maruti Swift",date:"2026-12-05",status:"Active"}];
+const returns=[{id:"R001",booking:"B000",vehicle:"Honda City",date:"2026-12-03",status:"Completed"}];
+function status(s){let c=s==="Available"||s==="Completed"?"":" "+(s==="Booked"||s==="Active"?"busy":"pending");return `<span class="status${c}">${s}</span>`}
+function render(){
+document.getElementById("vehicleRows").innerHTML=vehicles.map(v=>`<tr><td>${v.id}</td><td>${v.name}</td><td>${v.type}</td><td>${v.reg}</td><td>${status(v.status)}</td></tr>`).join("");
+document.getElementById("customerRows").innerHTML=customers.map(c=>`<tr><td>${c.id}</td><td>${c.name}</td><td>${c.phone}</td><td>${c.email}</td></tr>`).join("");
+document.getElementById("bookingRows").innerHTML=bookings.map(b=>`<tr><td>${b.id}</td><td>${b.customer}</td><td>${b.vehicle}</td><td>${b.date}</td><td>${status(b.status)}</td></tr>`).join("");
+document.getElementById("recentBookings").innerHTML=bookings.slice(-4).reverse().map(b=>`<tr><td>${b.id}</td><td>${b.customer}</td><td>${b.vehicle}</td><td>${status(b.status)}</td></tr>`).join("");
+document.getElementById("returnRows").innerHTML=returns.map(r=>`<tr><td>${r.id}</td><td>${r.booking}</td><td>${r.vehicle}</td><td>${r.date}</td><td>${status(r.status)}</td></tr>`).join("");
+document.getElementById("vehicleCount").textContent=vehicles.length;document.getElementById("customerCount").textContent=customers.length;document.getElementById("bookingCount").textContent=bookings.filter(b=>b.status==="Active").length;document.getElementById("returnCount").textContent=returns.length;
+}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("pageTitle").textContent=id[0].toUpperCase()+id.slice(1)}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function addVehicle(){let name=prompt("Vehicle name:");if(!name)return;let reg=prompt("Registration number:")||"Not entered";vehicles.push({id:"V"+String(vehicles.length+1).padStart(3,"0"),name,type:"Car",reg,status:"Available"});render()}
+function addCustomer(){let name=prompt("Customer name:");if(!name)return;let phone=prompt("Phone number:")||"Not entered";let email=prompt("Email:")||"Not entered";customers.push({id:"C"+String(customers.length+1).padStart(3,"0"),name,phone,email});render()}
+function addBooking(){if(!customers.length||!vehicles.length){alert("Add a customer and vehicle first.");return}let customer=prompt("Customer name:",customers[0].name);if(!customer)return;let vehicle=prompt("Vehicle name:",vehicles.find(v=>v.status==="Available")?.name||vehicles[0].name);if(!vehicle)return;bookings.push({id:"B"+String(bookings.length+1).padStart(3,"0"),customer,vehicle,date:new Date().toISOString().slice(0,10),status:"Active"});let v=vehicles.find(x=>x.name===vehicle);if(v)v.status="Booked";render()}
+function addReturn(){let booking=prompt("Booking ID:");if(!booking)return;let vehicle=prompt("Vehicle name:")||"Vehicle";returns.push({id:"R"+String(returns.length+1).padStart(3,"0"),booking,vehicle,date:new Date().toISOString().slice(0,10),status:"Completed"});let v=vehicles.find(x=>x.name===vehicle);if(v)v.status="Available";render()}
+render();
+</script>
+</body>
+</html>
